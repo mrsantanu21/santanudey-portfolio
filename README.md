@@ -170,8 +170,8 @@ portf/
 ### Installation
 1. Clone the repository:
    ```bash
-   git clone https://github.com/mrsantanu21/portfolio.git
-   cd portfolio
+   git clone https://github.com/mrsantanu21/santanudey-portfolio.git
+   cd santanudey-portfolio
    ```
 
 2. Install dependencies:
