@@ -426,8 +426,8 @@ projectModal?.addEventListener('close', () => {
   }
 });
 
-// Modal trigger binding: trigger on buttons marked as modal triggers or primary case study CTAs
-document.querySelectorAll<HTMLElement>('.card-modal-trigger, button.card-cta-primary[data-project-id]').forEach((btn) => {
+// Modal trigger binding: trigger on buttons marked as modal triggers or case study CTAs
+document.querySelectorAll<HTMLElement>('.card-modal-trigger, button[data-project-id]').forEach((btn) => {
   btn.addEventListener('click', (e) => {
     e.stopPropagation();
     const id = btn.dataset.projectId;
