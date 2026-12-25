@@ -2617,6 +2617,160 @@ a.editorial-bracket-label:hover {
   transform: translateY(-1.5px);
 }
 
+/* ==========================================================================
+   Record 2.0 Featured Card & Rich Case Study Modal Extensions
+   ========================================================================== */
+.project-card--featured {
+  border-color: var(--ink);
+}
+
+.dark .project-card--featured {
+  border-color: rgba(255, 255, 255, 0.28);
+}
+
+.card-featured-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 7px;
+  border-radius: 4px;
+  background: var(--ink);
+  color: var(--paper);
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.card-tagline {
+  margin: 2px 0 0 0;
+  font-size: 12.5px;
+  font-style: italic;
+  color: var(--ink-secondary);
+  letter-spacing: -0.01em;
+}
+
+.card-footer--tri {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.card-footer--tri .card-cta-primary {
+  flex: 1 1 130px;
+}
+
+.card-footer--tri .card-cta-secondary {
+  flex: 0 1 auto;
+}
+
+.card-cta-case {
+  cursor: pointer;
+}
+
+.modal-tagline {
+  margin: -18px 0 22px 0;
+  font-size: 14px;
+  font-style: italic;
+  color: var(--ink-secondary);
+}
+
+.modal-media {
+  margin: 0 0 24px 0;
+}
+
+.modal-screenshot-figure {
+  margin: 0;
+  border: 1px solid var(--hairline);
+  border-radius: 10px;
+  overflow: hidden;
+  background: var(--row-hover-bg);
+}
+
+.modal-screenshot-img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 360px;
+  object-fit: cover;
+  object-position: top center;
+}
+
+.modal-screenshot-caption {
+  padding: 10px 14px;
+  font-size: 11.5px;
+  line-height: 1.45;
+  color: var(--muted);
+  border-top: 1px solid var(--hairline-soft);
+}
+
+.modal-workflow {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  gap: 10px;
+}
+
+.modal-workflow-step {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 12px 14px;
+  border: 1px solid var(--hairline-soft);
+  border-radius: 8px;
+  background: var(--row-hover-bg);
+}
+
+.modal-workflow-num {
+  font-family: var(--display);
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--muted);
+}
+
+.modal-workflow-title {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink);
+  line-height: 1.3;
+}
+
+.modal-workflow-detail {
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--ink-secondary);
+}
+
+.modal-case-study-sections {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.modal-case-block {
+  padding: 14px 16px;
+  border: 1px solid var(--hairline-soft);
+  border-radius: 8px;
+  background: var(--row-hover-bg);
+}
+
+.modal-case-heading {
+  margin: 0 0 6px 0;
+  font-family: var(--display);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--ink);
+}
+
+.modal-case-body {
+  margin: 0;
+  font-size: 13.5px;
+  line-height: 1.65;
+  color: var(--ink-secondary);
+}
+
 @media (max-width: 900px) {
   #top,
   #about,

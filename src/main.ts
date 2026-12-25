@@ -202,15 +202,59 @@ const openProjectModal = (projectId: string) => {
   const catEl = document.getElementById('modal-category');
   const titleEl = document.getElementById('modal-title');
   const subEl = document.getElementById('modal-subtitle');
+  const taglineEl = document.getElementById('modal-tagline');
+  const mediaEl = document.getElementById('modal-media');
   const overEl = document.getElementById('modal-overview');
+  const workflowEl = document.getElementById('modal-workflow');
+  const caseStudyEl = document.getElementById('modal-case-study-sections');
   const highEl = document.getElementById('modal-highlights');
   const stackEl = document.getElementById('modal-stack');
+  const liveEl = document.getElementById('modal-live-demo') as HTMLAnchorElement | null;
   const ghEl = document.getElementById('modal-github') as HTMLAnchorElement | null;
+  const relatedEl = document.getElementById('modal-related-repo') as HTMLAnchorElement | null;
 
   if (numEl) numEl.textContent = data.number;
   if (catEl) catEl.textContent = data.category;
   if (titleEl) titleEl.textContent = data.title;
   if (subEl) subEl.textContent = data.subtitle;
+
+  if (taglineEl) {
+    if (data.tagline) {
+      taglineEl.textContent = data.tagline;
+      taglineEl.hidden = false;
+    } else {
+      taglineEl.textContent = '';
+      taglineEl.hidden = true;
+    }
+  }
+
+  if (mediaEl) {
+    mediaEl.innerHTML = '';
+    if (data.screenshots && data.screenshots.length > 0) {
+      data.screenshots.forEach((shot) => {
+        const figure = document.createElement('figure');
+        figure.className = 'modal-screenshot-figure';
+
+        const img = document.createElement('img');
+        img.src = shot.src;
+        img.alt = shot.alt;
+        img.loading = 'lazy';
+        img.decoding = 'async';
+        img.className = 'modal-screenshot-img';
+
+        const caption = document.createElement('figcaption');
+        caption.className = 'modal-screenshot-caption';
+        caption.textContent = shot.caption;
+
+        figure.appendChild(img);
+        figure.appendChild(caption);
+        mediaEl.appendChild(figure);
+      });
+      mediaEl.hidden = false;
+    } else {
+      mediaEl.hidden = true;
+    }
+  }
 
   if (overEl) {
     overEl.innerHTML = '';
@@ -221,6 +265,63 @@ const openProjectModal = (projectId: string) => {
       p.textContent = pText.trim();
       overEl.appendChild(p);
     });
+  }
+
+  if (workflowEl) {
+    const workflowWrap = workflowEl.closest('.modal-section') as HTMLElement | null;
+    workflowEl.innerHTML = '';
+    if (data.workflowSteps && data.workflowSteps.length > 0) {
+      data.workflowSteps.forEach((ws) => {
+        const card = document.createElement('div');
+        card.className = 'modal-workflow-step';
+
+        const stepNum = document.createElement('span');
+        stepNum.className = 'modal-workflow-num';
+        stepNum.textContent = ws.step;
+
+        const stepTitle = document.createElement('strong');
+        stepTitle.className = 'modal-workflow-title';
+        stepTitle.textContent = ws.title;
+
+        const stepDetail = document.createElement('p');
+        stepDetail.className = 'modal-workflow-detail';
+        stepDetail.textContent = ws.detail;
+
+        card.appendChild(stepNum);
+        card.appendChild(stepTitle);
+        card.appendChild(stepDetail);
+        workflowEl.appendChild(card);
+      });
+      if (workflowWrap) workflowWrap.hidden = false;
+    } else if (workflowWrap) {
+      workflowWrap.hidden = true;
+    }
+  }
+
+  if (caseStudyEl) {
+    const csWrap = caseStudyEl.closest('.modal-section') as HTMLElement | null;
+    caseStudyEl.innerHTML = '';
+    if (data.caseStudySections && data.caseStudySections.length > 0) {
+      data.caseStudySections.forEach((sec) => {
+        const block = document.createElement('div');
+        block.className = 'modal-case-block';
+
+        const heading = document.createElement('h4');
+        heading.className = 'modal-case-heading';
+        heading.textContent = sec.heading;
+
+        const body = document.createElement('p');
+        body.className = 'modal-case-body';
+        body.textContent = sec.body;
+
+        block.appendChild(heading);
+        block.appendChild(body);
+        caseStudyEl.appendChild(block);
+      });
+      if (csWrap) csWrap.hidden = false;
+    } else if (csWrap) {
+      csWrap.hidden = true;
+    }
   }
 
   if (highEl) {
@@ -237,7 +338,7 @@ const openProjectModal = (projectId: string) => {
       text.className = 'modal-highlight-text';
 
       const colonIdx = item.indexOf(':');
-      if (colonIdx > 0 && colonIdx < 35) {
+      if (colonIdx > 0 && colonIdx < 42) {
         const prefix = item.substring(0, colonIdx + 1);
         const remainder = item.substring(colonIdx + 1);
         const strong = document.createElement('strong');
@@ -264,6 +365,16 @@ const openProjectModal = (projectId: string) => {
     });
   }
 
+  if (liveEl) {
+    if (data.liveUrl) {
+      liveEl.href = data.liveUrl;
+      liveEl.setAttribute('aria-label', `Open live demo for ${data.title} (opens in new tab)`);
+      liveEl.hidden = false;
+    } else {
+      liveEl.hidden = true;
+    }
+  }
+
   if (ghEl) {
     ghEl.href = data.github;
     const labelSpan = ghEl.querySelector('span');
@@ -281,8 +392,22 @@ const openProjectModal = (projectId: string) => {
     );
   }
 
+  if (relatedEl) {
+    if (data.relatedRepo) {
+      relatedEl.href = data.relatedRepo.url;
+      const span = relatedEl.querySelector('span');
+      if (span) span.textContent = data.relatedRepo.label;
+      relatedEl.setAttribute('aria-label', `${data.relatedRepo.label} on GitHub (opens in new tab)`);
+      relatedEl.hidden = false;
+    } else {
+      relatedEl.hidden = true;
+    }
+  }
+
   // Lock background scroll and show modal
   document.body.style.overflow = 'hidden';
+  const dialogPanel = projectModal.querySelector<HTMLElement>('.modal-dialog-panel');
+  if (dialogPanel) dialogPanel.scrollTop = 0;
   projectModal.showModal();
   modalCloseBtn?.focus();
 };

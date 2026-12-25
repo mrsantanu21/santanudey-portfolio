@@ -94,22 +94,17 @@ All viewports from $320\text{px}$ (iPhone SE 1) up to $1920\text{px}+$ (ultrawid
 
 ## Featured Project Showcase (Documented in Portfolio)
 
-The portfolio details technical architecture and verified benchmarks for three primary engineering projects:
+The portfolio details technical architecture and engineering decisions for two primary projects:
 
-1. **Reverse Engineering Anything (REA)**
-   - *Domain:* AI Systems · Binary Analysis · Decompilation Workbench
-   - *Stack:* TypeScript, Node.js, React, SQLite, AST Traversal, Model Context Protocol (MCP)
-   - *Highlights:* Multi-hop call graphs, content-addressed evidence triage, on-device local LLM execution with zero external network leakage, and sub-150ms AST traversal across 10,000+ nodes.
+1. **Record 2.0**
+   - *Domain:* Hackathon Project · Full-Stack Development · AI-Assisted Systems
+   - *Stack:* React 18, TypeScript, Vite, Tailwind CSS, React Router, Node.js, Express, SQLite (`node:sqlite`), Google Gemini API, Supabase Auth, Zod, Node.js Test Runner
+   - *Highlights:* Problem-first natural language & multimodal intake, adaptive follow-up questions (`AdaptiveRegistry`), Google Gemini triage with manual fallback, `REC-YYYY-NNNN` tracking timelines, and protected coordinator workspace.
 
 2. **RailFlow**
    - *Domain:* Full-Stack Systems · Multi-Tier Cloud Architecture · CI/CD
-   - *Stack:* React, TypeScript, Vite, Node.js, Python (FastAPI), MongoDB Atlas, Render, Vercel
-   - *Highlights:* Decoupled 3-tier architecture, automated GitHub Actions deployments, cross-origin security policies, and sub-45ms edge-cached asset delivery on Vercel CDN.
-
-3. **SANTA — Autonomous AI Assistant**
-   - *Domain:* Agentic AI · Multimodal Voice Processing · Local LLMs
-   - *Stack:* Python, FastAPI, LangGraph, Ollama, ChromaDB, Whisper STT
-   - *Highlights:* Cyclic LangGraph state machines enforcing structured tool calling, sub-200ms vector semantic memory retrieval, and low-latency voice-to-text audio streaming.
+   - *Stack:* React, TypeScript, Vite, Node.js, Python, MongoDB Atlas, Render, Vercel
+   - *Highlights:* Decoupled 3-tier architecture, automated GitHub branch-triggered deployments, cross-origin security policies, and edge-cached asset delivery on Vercel CDN.
 
 ---
 
